@@ -1,0 +1,65 @@
+═══════════════════════════════════════════════════════════════
+  🔨 COMPILAR bloom_service PARA LA INTERFAZ WEB
+═══════════════════════════════════════════════════════════════
+
+OPCIÓN 1: USAR CLION (RECOMENDADO - MÁS FÁCIL)
+───────────────────────────────────────────────────────────────
+
+1. Abre CLion
+2. Abre este proyecto (proyecto_bloom_filter)
+3. En la barra superior, verás un menú desplegable con los targets
+4. Selecciona "bloom_service" (si no aparece, ve al paso 5)
+5. Si no aparece "bloom_service":
+   - Ve a: File → Settings → Build, Execution, Deployment → CMake
+   - Haz clic en "Reload CMake Project" o presiona Ctrl+Shift+O
+   - Debería aparecer "bloom_service" en la lista de targets
+6. Haz clic en el botón "Build" (🔨) o presiona Ctrl+F9
+7. Espera a que compile
+8. Verifica que se creó: build/bloom_service.exe
+
+OPCIÓN 2: REGENERAR CMake Y COMPILAR
+───────────────────────────────────────────────────────────────
+
+Si CLion no detecta bloom_service automáticamente:
+
+1. En CLion, ve a: Tools → CMake → Reset Cache and Reload Project
+2. Esto regenerará los archivos de CMake
+3. Luego compila como en la Opción 1
+
+OPCIÓN 3: COMPILAR MANUALMENTE (Si CLion no funciona)
+───────────────────────────────────────────────────────────────
+
+Abre PowerShell en la carpeta build y ejecuta:
+
+    cd build
+    ..\build\compilar_servicio.bat
+
+O si tienes g++ instalado:
+
+    g++ -std=c++17 -I../src ../src/bloom_service.cpp ../src/BloomFilter.cpp -o bloom_service.exe
+
+═══════════════════════════════════════════════════════════════
+  ✅ VERIFICAR QUE FUNCIONÓ
+═══════════════════════════════════════════════════════════════
+
+Después de compilar, verifica:
+
+    Test-Path build\bloom_service.exe
+
+Debería retornar: True
+
+═══════════════════════════════════════════════════════════════
+  🚀 PROBAR LA INTERFAZ WEB
+═══════════════════════════════════════════════════════════════
+
+1. Abre una terminal en: web_interface
+2. Ejecuta: python app.py
+3. Deberías ver:
+
+   ✅ Usando Bloom Filter C++ (código real del proyecto)
+
+4. Abre el navegador en: http://localhost:5000
+5. ¡Listo! La interfaz está usando TU código C++
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,0 +1,134 @@
+═══════════════════════════════════════════════════════════════
+  🌼 BLOOM FILTER - INTERFAZ WEB
+  Cómo Ejecutar la Aplicación
+═══════════════════════════════════════════════════════════════
+
+PASO 1: INSTALAR PYTHON
+───────────────────────────────────────────────────────────────
+
+1. Abre tu navegador y ve a: https://www.python.org/downloads/
+
+2. Descarga la última versión de Python 3 (Python 3.11 o superior)
+
+3. Ejecuta el instalador
+
+4. ⚠️ IMPORTANTE: Marca la casilla "Add Python to PATH" 
+   (Esto es crucial para que funcione)
+
+5. Haz clic en "Install Now"
+
+6. Espera a que termine la instalación
+
+7. Cierra y vuelve a abrir PowerShell/CMD
+
+
+PASO 2: VERIFICAR QUE PYTHON FUNCIONA
+───────────────────────────────────────────────────────────────
+
+Abre PowerShell o CMD y escribe:
+
+    python --version
+
+Deberías ver algo como: Python 3.11.x
+
+Si funciona, continúa al Paso 3.
+Si no funciona, verifica que marcaste "Add Python to PATH" y reinicia PowerShell.
+
+
+PASO 3: INSTALAR DEPENDENCIAS
+───────────────────────────────────────────────────────────────
+
+1. Abre PowerShell o CMD
+
+2. Navega a la carpeta web_interface:
+   
+   cd C:\Users\Lenovo\CLionProjects\proyecto_bloom_filter\web_interface
+
+3. Instala las dependencias:
+   
+   python -m pip install -r requirements.txt
+
+   (Esto instalará Flask y flask-cors)
+
+
+PASO 4: EJECUTAR LA APLICACIÓN
+───────────────────────────────────────────────────────────────
+
+OPCIÓN A - Usando el script automático:
+────────────────────────────────────────
+Simplemente haz doble clic en:
+    web_interface\start.bat
+
+
+OPCIÓN B - Manualmente:
+───────────────────────
+En PowerShell o CMD, dentro de web_interface:
+
+    python app.py
+
+Deberías ver:
+    🌼 Bloom Filter Web Interface
+    ==================================================
+    Configuración: m=500000, k=7
+    Tasa de error estimada: ~1% para ~50,000 URLs
+    ==================================================
+    
+    Servidor iniciado en http://localhost:5000
+    Abre tu navegador y visita la URL anterior
+
+
+PASO 5: ABRIR EN EL NAVEGADOR
+───────────────────────────────────────────────────────────────
+
+1. Abre tu navegador (Chrome, Firefox, Edge, etc.)
+
+2. Ve a: http://localhost:5000
+
+3. ¡Deberías ver la interfaz del Bloom Filter!
+
+
+═══════════════════════════════════════════════════════════════
+  PRUEBA RÁPIDA
+═══════════════════════════════════════════════════════════════
+
+1. INSERTAR URL:
+   - Escribe: http://phishing-bank-update.xyz
+   - Haz clic en "Insertar"
+   - Verás que aumenta el contador de "URLs Insertadas"
+
+2. CONSULTAR URL:
+   - Escribe: http://phishing-bank-update.xyz
+   - Haz clic en "Consultar"
+   - Debería aparecer: ⚠️ URL Posiblemente Maliciosa
+
+3. CONSULTAR URL SEGURA:
+   - Escribe: https://www.google.com
+   - Haz clic en "Consultar"
+   - Debería aparecer: ✅ URL Segura
+
+
+═══════════════════════════════════════════════════════════════
+  PROBLEMAS COMUNES
+═══════════════════════════════════════════════════════════════
+
+❌ "Python no se reconoce"
+   → Instala Python desde python.org
+   → Asegúrate de marcar "Add Python to PATH"
+   → Reinicia PowerShell/CMD
+
+❌ "No module named 'flask'"
+   → Ejecuta: python -m pip install -r requirements.txt
+
+❌ "Puerto 5000 ya en uso"
+   → Cierra otras aplicaciones
+   → O cambia el puerto en app.py (línea 194)
+
+❌ La página no carga
+   → Verifica que el servidor esté corriendo
+   → Usa http://localhost:5000 (no https://)
+
+
+═══════════════════════════════════════════════════════════════
+
+¡Listo! Si tienes problemas, revisa el archivo GUIA_RAPIDA.md
+

@@ -27,6 +27,14 @@ public:
     // Getters para estadísticas
     size_t getSize() const { return m; }
     size_t getHashCount() const { return k; }
+    
+    // Guardar y cargar estado
+    bool saveToFile(const std::string& filename) const;
+    bool loadFromFile(const std::string& filename);
+    
+    // Obtener estadísticas
+    size_t getBitsSet() const;
+    double getFillPercentage() const;
 
 private:
     std::vector<bool> bitArray; // Vector de bits para el filtro

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Filter - Detector de URLs Maliciosas</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="logo-text">Bloom Filter</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-section="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-section="insert">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Insertar URLs</span>
+                </div>
+                <div class="nav-item" data-section="query">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <span>Consultar</span>
+                </div>
+                <div class="nav-item" data-section="history">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span>Historial</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-content">
+                    <h1 class="page-title">Detector de URLs Maliciosas</h1>
+                    <p class="page-subtitle">Sistema de filtrado probabilístico con Bloom Filter</p>
+                </div>
+                <div class="header-stats">
+                    <div class="quick-stat">
+                        <span class="quick-stat-label">Estado</span>
+                        <span class="quick-stat-value" id="quick-status">Activo</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-primary">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <path d="M3 9h18"></path>
+                                <path d="M9 21V9"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Tamaño del Filtro</div>
+                            <div class="stat-value" id="stat-size">500,000</div>
+                            <div class="stat-unit">bits</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-info">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Funciones Hash</div>
+                            <div class="stat-value" id="stat-hashes">7</div>
+                            <div class="stat-unit">k</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-success">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">URLs Insertadas</div>
+                            <div class="stat-value" id="stat-inserted">0</div>
+                            <div class="stat-unit">total</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-warning">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Consultas</div>
+                            <div class="stat-value" id="stat-queries">0</div>
+                            <div class="stat-unit">realizadas</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-danger">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Positivos</div>
+                            <div class="stat-value" id="stat-positives">0</div>
+                            <div class="stat-unit">detectados</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-secondary">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-label">Bits Activos</div>
+                            <div class="stat-value" id="stat-bits-set">0</div>
+                            <div class="stat-unit">bits</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Card -->
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Llenado del Filtro</h3>
+                        <span class="progress-percentage" id="stat-fill">0%</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="progress-info">
+                        <span>Capacidad utilizada del filtro Bloom</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insert Section -->
+            <section id="insert-section" class="content-section">
+                <div class="section-header">
+                    <h2>Insertar URLs en la Blacklist</h2>
+                    <p>Agrega URLs maliciosas al filtro para su detección</p>
+                </div>
+                
+                <div class="action-card">
+                    <div class="input-wrapper">
+                        <label for="insert-url">URL Individual</label>
+                        <div class="input-group-modern">
+                            <input type="text" id="insert-url" placeholder="https://ejemplo-malicioso.com" />
+                            <button onclick="insertUrl()" class="btn-modern btn-primary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Insertar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="divider">
+                        <span>o</span>
+                    </div>
+
+                    <div class="file-upload-modern">
+                        <label for="file-input" class="file-label-modern">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <span>Cargar desde archivo</span>
+                            <small>Archivo .txt con una URL por línea</small>
+                        </label>
+                        <input type="file" id="file-input" accept=".txt" onchange="loadFromFile()" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- Query Section -->
+            <section id="query-section" class="content-section">
+                <div class="section-header">
+                    <h2>Consultar URL</h2>
+                    <p>Verifica si una URL está en la blacklist</p>
+                </div>
+                
+                <div class="action-card">
+                    <div class="input-wrapper">
+                        <label for="check-url">URL a Verificar</label>
+                        <div class="input-group-modern">
+                            <input type="text" id="check-url" placeholder="https://www.ejemplo.com" />
+                            <button onclick="checkUrl()" class="btn-modern btn-success">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                                Consultar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="check-result" class="result-card"></div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history-section" class="content-section">
+                <div class="section-header">
+                    <h2>Historial de Consultas</h2>
+                    <p>Registro de todas las consultas realizadas</p>
+                </div>
+                
+                <div class="history-container">
+                    <div id="query-history" class="history-list-modern"></div>
+                </div>
+            </section>
+
+            <!-- Config Section (Always visible at bottom) -->
+            <section class="config-section">
+                <div class="config-card">
+                    <div class="config-header">
+                        <h3>Configuración del Filtro</h3>
+                    </div>
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label for="config-m">Tamaño del filtro (m)</label>
+                            <input type="number" id="config-m" value="500000" min="1000" step="1000" />
+                        </div>
+                        <div class="config-item">
+                            <label for="config-k">Número de hashes (k)</label>
+                            <input type="number" id="config-k" value="7" min="1" max="20" />
+                        </div>
+                        <div class="config-item">
+                            <button onclick="resetFilter()" class="btn-modern btn-warning">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <polyline points="1 20 1 14 7 14"></polyline>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                </svg>
+                                Reiniciar Filtro
+                            </button>
+                        </div>
+                    </div>
+                    <div class="config-warning">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <span>Reiniciar eliminará todas las URLs insertadas</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
